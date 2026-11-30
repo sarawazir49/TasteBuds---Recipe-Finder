@@ -1,10 +1,26 @@
 import RecipeCard from '../components/RecipeCard'
-export default function Favorites({ favorites, onToggleFav }) {
-  if (favorites.length === 0) return <p className="center">No favorites yet 😢<br />Dossi 3al ❤️ la t7afzi wasfe!</p>
+import './Favorites.css'
+
+export default function Favorites({ favorites = [], onToggleFav }) {
   return (
     <div>
       <h1 className="center">❤️ My Favorites</h1>
-      <div className="grid">{favorites.map(meal => <RecipeCard key={meal.idMeal} meal={meal} isFav={true} onToggleFav={onToggleFav} />)}</div>
+      <p className="center">You have {favorites.length} favorite recipes</p>
+
+      {favorites.length === 0 ? (
+        <p className="center">No favorites yet 😢<br />Go add some from Home!</p>
+      ) : (
+        <div className="grid">
+          {favorites.map(meal => (
+            <RecipeCard
+              key={meal.idMeal}
+              meal={meal}
+              isFav={true}
+              onToggleFav={onToggleFav}
+            />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

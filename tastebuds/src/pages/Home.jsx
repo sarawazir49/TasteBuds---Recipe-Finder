@@ -3,7 +3,7 @@ import RecipeCard from '../components/RecipeCard'
 import './Home.css'
 const API = 'https://www.themealdb.com/api/json/v1/1'
 
-export default function Home({ favorites, onToggleFav, customRecipes }) {
+export default function Home({ favorites = [], onToggleFav, customRecipes = [] }) {
   const [meals, setMeals] = useState([])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
@@ -41,7 +41,7 @@ export default function Home({ favorites, onToggleFav, customRecipes }) {
           <button onClick={() => setCategory('Beef')} className={category==='Beef' ? 'active' : ''}>Beef</button>
           <button onClick={() => setCategory('Pasta')} className={category==='Pasta' ? 'active' : ''}>Pasta</button>
           <button onClick={() => setCategory('Dessert')} className={category==='Dessert' ? 'active' : ''}>Dessert</button>
-          <button onClick={() => setCategory('Vegan')} className={category==='Vegan' ? 'active' : ''}>Vegan</button>
+          <button onClick={() => setCategory('Vegetarian')} className={category==='Vegetarian' ? 'active' : ''}>Vegetarian</button>
         </div>
       </div>
       {loading ? <p className="center">⏳ Loading recipes...</p> : (

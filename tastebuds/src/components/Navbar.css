@@ -7,3 +7,18 @@
   .navbar { padding: 12px 16px; flex-direction: column; gap: 10px; }
   .logo { font-size: 19px; }
 }
+/* 🌙 btn Dark Mode */
+.theme-btn {
+  background: #fff8f0;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+body.dark .theme-btn {
+  background: #333;
+  color: white;
+}

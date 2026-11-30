@@ -8,7 +8,7 @@ export default function MyRecipeDetails({ customRecipes, onDeleteRecipe }) {
   if (!meal) return <p className="center">Recipe not found 😢 <br /><Link to="/" className="btn">Back Home</Link></p>
 
   const handleDelete = () => {
-    if (window.confirm('Akidi baddik tm7i hay el wasfe? 😢')) {
+    if (window.confirm('Are you sure you want to delete this recipe? 😢')) {
       onDeleteRecipe(id)
       navigate('/')
     }
