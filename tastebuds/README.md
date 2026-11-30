@@ -1,75 +1,80 @@
 # 🍔 TasteBuds - Recipe Finder
 
-Hitta, spara och dela dina favoritrecept - på ett ställe!
-Sök efter recept, lägg till dina egna, och spara favoriter.
-
-
+Find, save and share your favorite recipes - all in one place!
+Search for recipes, add your own, and save your favorites.
 
 ---
 
-## ✨ Vad kan man göra?
+## ✨ What can you do?
 
-- **🔍 Sök Recept** - Sök efter recept på namn, ingrediens eller kategori
-- **📄 Se Detaljer** - Ingredienser, steg-för-steg, tid & svårighetsgrad
-- **❤️ Favoriter** - Spara dina favoritrecept - dom stannar kvar!
-- **➕ Lägg Till Eget Recept** - Skapa ditt eget recept med bild & beskrivning
-- **📱 Mina Recept** - Se alla recept DU har lagt till
-- **🗑️ Ta Bort / Redigera** - Du bestämmer över dina egna recept
+- **🔍 Search Recipes** - Search by name, ingredient or category
+- **📄 View Details** - Ingredients, step-by-step, time & difficulty
+- **❤️ Favorites** - Save your favorite recipes - they stay saved!
+- **➕ Add Your Own Recipe** - Create your own recipe with image & description
+- **📱 My Recipes** - See all recipes YOU have added
+- **🗑️ Delete / Edit** - You decide over your own recipes
+- **🌙 Dark / Light Mode** - Switch theme with one click - it remembers your choice!
+- **🥦 Smart Filters** - All, Chicken, Beef, Pasta, Dessert, Vegan - Vegan also shows Vegetarian recipes (so Falafel shows up!)
 
-## 🛠️ Teknik
+## 🛠️ Tech
 
 - React + Vite
 - React Router
-- CSS - egen design, ingen Tailwind
-- LocalStorage - favoriter & egna recept sparas i webbläsaren
+- CSS - own design, no Tailwind
+- TheMealDB API - 300+ real recipes from around the world
+- LocalStorage - favorites, own recipes & theme are saved in the browser
 
-## 🚀 Så här startar du projektet
+## 🚀 How to start the project
 
 ```bash
-# 1. Gå in i mappen
+# 1. Go into the folder
 cd tastebuds
 
-# 2. Installera
+# 2. Install
 npm install
 
-# 3. Starta - lokalt
+# 3. Start - locally
 npm run dev
 
-# 4. Öppna i webbläsaren
+# 4. Open in the browser
 http://localhost:5173
 
-📁 Mappstruktur
+📁 Folder Structure
 
 tastebuds/
 ├── public/
 ├── src/
 │   ├── assets/
 │   ├── components/
-│   │   ├── Navbar.jsx      - Meny + logo + sök
-│   │   └── RecipeCard.jsx   - Kort för varje recept
+│   │   ├── Navbar.jsx      - Menu + logo + theme button
+│   │   └── RecipeCard.jsx   - Card for each recipe
 │   ├── pages/
-│   │   ├── Home.jsx         - Startsida + alla recept + sök
-│   │   ├── RecipeDetails.jsx - Detaljer för ett recept
-│   │   ├── Favorites.jsx    - Dina sparade favoriter
-│   │   ├── AddRecipe.jsx    - Lägg till nytt recept
-│   │   └── MyRecipeDetails.jsx - Detaljer för dina egna recept
-│   ├── App.jsx              - Routing + layout
+│   │   ├── Home.jsx         - Start page + all recipes + search + filters
+│   │   ├── RecipeDetails.jsx - Details for one recipe
+│   │   ├── Favorites.jsx    - Your saved favorites
+│   │   ├── AddRecipe.jsx    - Add a new recipe
+│   │   └── MyRecipeDetails.jsx - Details for your own recipes
+│   ├── App.jsx              - Routing + layout + Dark Mode + Favorites logic
 │   ├── App.css
 │   ├── index.css
 │   └── main.jsx
 ├── package.json
 └── README.md
 
-💡 Hur funkar det?
-Home - Visar alla recept. Du kan söka & filtrera.
-Klicka på ett recept - Du kommer till RecipeDetails - där ser du allt.
-Tryck ❤️ - Receptet sparas i Favorites (LocalStorage).
-Add Recipe - Fyll i formulär - ditt recept hamnar i Mina Recept.
-👩‍💻 Gjord av
+💡 How does it work?
+Home - Shows all recipes. You can search & filter.
+Click on a recipe - You go to RecipeDetails - there you see everything.
+Press ❤️ - The recipe is saved in Favorites (LocalStorage).
+Add Recipe - Fill in the form - your recipe ends up in My Recipes.
+Dark Mode - Press 🌙 Dark in the Navbar - the whole site turns dark!
+
+👩‍💻 Made by
 Sara Al Wazir
 
-🎯 TODO - Nästa steg
-Lägga upp sidan online (Netlify / Vercel)
-Hämta riktiga recept från API (t.ex. TheMealDB)
-Lägga till kategorier: Veganskt, Desserter, Snabbt...
-Sök med bild
+🎯 TODO - Next steps
+Fetch real recipes from API (TheMealDB)
+Add categories: Vegan, Desserts, Chicken, Beef, Pasta...
+Dark / Light Mode
+Put the site online (Netlify / Vercel)
+Search with image
+Edit own recipes
