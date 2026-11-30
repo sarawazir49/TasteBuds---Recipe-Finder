@@ -70,6 +70,11 @@ Dark Mode - Press 🌙 Dark in the Navbar - the whole site turns dark!
 
 👩‍💻 Made by
 Sara Al Wazir
+Full-Stack Developer in Hässleholm, Sweden
+🌐 Portfolio: https://sara-al-wazir-portfolio.netlify.app💻
+ 💼 LinkedIn: www.linkedin.com/in/sara-wazir-9351671b5
+ 📧 Email: sarawazir49@gmail.com
+ 📄 LicenseThis project is open source - feel free to use it and learn from it!Made with ❤️ by Sara in Sweden 🇸🇪
 
 🎯 TODO - Next steps
 Fetch real recipes from API (TheMealDB)
