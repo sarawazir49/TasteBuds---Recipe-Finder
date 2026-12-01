@@ -23,53 +23,34 @@
 
 .submit-btn { background: #ff6b35; color: white; border: none; padding: 14px; font-size: 16px; border-radius: 10px; cursor: pointer; font-weight: bold; margin-top: 10px; }
 .submit-btn:hover { background: #e85a28; }
-
-/* ===== FIX - Add Recipe - Dark Mode - SA7 ===== */
-.dark .add-page h1,
-body.dark .add-page h1,
-html[data-theme="dark"] .add-page h1,
-html.dark .add-page h1 {
+/* ===== DARK MODE - SA7 - body.dark ===== */
+body.dark .add-page h1 {
   color: white !important;
 }
 
-.dark .add-form,
-body.dark .add-form,
-html[data-theme="dark"] .add-form,
-html.dark .add-form,
-[data-theme="dark"] .add-form {
+body.dark .add-form {
   background: #1e293b !important;
   color: white !important;
 }
 
-.dark .add-form label,
-body.dark .add-form label,
-html[data-theme="dark"] .add-form label,
-html.dark .add-form label {
+body.dark .add-form label {
   color: white !important;
 }
 
-.dark .add-form input,
-.dark .add-form textarea,
-.dark .add-form select,
 body.dark .add-form input,
 body.dark .add-form textarea,
-body.dark .add-form select,
-html[data-theme="dark"] .add-form input,
-html[data-theme="dark"] .add-form textarea,
-html[data-theme="dark"] .add-form select {
+body.dark .add-form select {
   background: #334155 !important;
   color: white !important;
   border: 1px solid #475569 !important;
 }
 
-.dark .add-form input::placeholder,
-.dark .add-form textarea::placeholder,
-html[data-theme="dark"] .add-form input::placeholder {
+body.dark .add-form input::placeholder,
+body.dark .add-form textarea::placeholder {
   color: #cbd5e1 !important;
 }
 
-.dark .preview-placeholder,
-html[data-theme="dark"] .preview-placeholder {
+body.dark .preview-placeholder {
   background: #334155 !important;
   color: #cbd5e1 !important;
 }

@@ -7,3 +7,34 @@
 .instructions { line-height: 1.8; white-space: pre-line; }
 @media (max-width: 600px) { .details ul { columns: 1; } }
 .custom-badge { display: inline-block; background: #ff6b35; color: white; padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-left: 10px; }
+
+
+/* ===== DARK MODE - My Recipe Details + Recipe Details - SA7 ===== */
+body.dark .details {
+  background: #1e293b !important;
+  color: white !important;
+}
+
+body.dark .details h1,
+body.dark .details h2,
+body.dark .details h3,
+body.dark .details p,
+body.dark .details span,
+body.dark .details li {
+  color: white !important;
+}
+
+body.dark .details .instructions {
+  background: #334155 !important;
+  color: white !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark .details a {
+  color: #ffb48a !important;
+}
+
+body.dark .details .custom-badge {
+  background: #334155 !important;
+  color: white !important;
+}
