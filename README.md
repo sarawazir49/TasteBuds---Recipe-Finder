@@ -76,10 +76,3 @@ Full-Stack Developer in Hässleholm, Sweden
  📧 Email: sarawazir49@gmail.com
  📄 LicenseThis project is open source - feel free to use it and learn from it!Made with ❤️ by Sara in Sweden 🇸🇪
 
-🎯 TODO - Next steps
-Fetch real recipes from API (TheMealDB)
-Add categories: Vegan, Desserts, Chicken, Beef, Pasta...
-Dark / Light Mode
-Put the site online (Netlify / Vercel)
-Search with image
-Edit own recipes
