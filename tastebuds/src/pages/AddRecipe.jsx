@@ -28,23 +28,31 @@ export default function AddRecipe({ onAddRecipe, customRecipes, isEdit }) {
     reader.readAsDataURL(file)
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    if (!form.strMeal || !form.strInstructions) return alert('3abbi el isim w el tari2a! 🙏')
-    const newRecipe = {
-      idMeal: editingRecipe ? editingRecipe.idMeal : 'custom-' + Date.now(),
-      strMeal: form.strMeal,
-      strCategory: form.strCategory,
-      strArea: form.strArea || 'Homemade',
-      strInstructions: form.strInstructions,
-      customIngredients: form.customIngredients,
-      strMealThumb: image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500',
-      strTags: 'Homemade',
-      isCustom: true
-    }
-    onAddRecipe(newRecipe)
-    navigate('/')
+const handleSubmit = (e) => {
+  e.preventDefault()
+  console.log("Publish clicked:", form)
+  if (!form.strMeal || !form.strInstructions) return alert('there is missing information! 🙏')
+  const newRecipe = {
+    idMeal: editingRecipe ? editingRecipe.idMeal : 'custom-' + Date.now(),
+    strMeal: form.strMeal,
+    strCategory: form.strCategory,
+    strArea: form.strArea || 'Homemade',
+    strInstructions: form.strInstructions,
+    customIngredients: form.customIngredients,
+    strMealThumb: image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500',
+    strTags: 'Homemade',
+    isCustom: true
   }
+  if (onAddRecipe) {
+    onAddRecipe(newRecipe)
+  } else {
+    console.log("onAddRecipe cannot save to localStorage")
+    const saved = JSON.parse(localStorage.getItem('customRecipes') || '[]')
+    saved.push(newRecipe)
+    localStorage.setItem('customRecipes', JSON.stringify(saved))
+  }
+  navigate('/')
+}
 
   return (
     <div className="add-page">

@@ -18,12 +18,10 @@ function App() {
     localStorage.setItem('theme', dark ? 'dark' : 'light')
   }, [dark])
 
-  // ❤️ Favorites - men localStorage
   const [favorites, setFavorites] = useState(() => {
     return JSON.parse(localStorage.getItem('favorites') || '[]')
   })
 
-  // 📝 Custom Recipes - men localStorage
   const [customRecipes, setCustomRecipes] = useState(() => {
     return JSON.parse(localStorage.getItem('myRecipes') || '[]')
   })
@@ -44,6 +42,20 @@ function App() {
     })
   }
 
+  const onAddRecipe = (newRecipe) => {
+    setCustomRecipes(prev => {
+      const exists = prev.some(r => r.idMeal === newRecipe.idMeal)
+      if (exists) return prev.map(r => r.idMeal === newRecipe.idMeal ? newRecipe : r)
+      return [newRecipe, ...prev]
+    })
+  }
+
+  // ✅ TO DELETE
+  const onDeleteRecipe = (id) => {
+    setCustomRecipes(prev => prev.filter(r => r.idMeal !== id))
+    setFavorites(prev => prev.filter(f => f.idMeal !== id))
+  }
+
   return (
     <BrowserRouter>
       <Navbar dark={dark} setDark={setDark} favoritesCount={favorites.length} />
@@ -52,8 +64,11 @@ function App() {
           <Route path="/" element={<Home favorites={favorites} onToggleFav={onToggleFav} customRecipes={customRecipes} />} />
           <Route path="/recipe/:id" element={<RecipeDetails favorites={favorites} onToggleFav={onToggleFav} />} />
           <Route path="/favorites" element={<Favorites favorites={favorites} onToggleFav={onToggleFav} />} />
-          <Route path="/add" element={<AddRecipe customRecipes={customRecipes} setCustomRecipes={setCustomRecipes} />} />
-          <Route path="/my-recipe/:id" element={<MyRecipeDetails customRecipes={customRecipes} />} />
+          <Route path="/add" element={<AddRecipe onAddRecipe={onAddRecipe} customRecipes={customRecipes} />} />
+          {/* EDIT */}
+          <Route path="/edit/:id" element={<AddRecipe onAddRecipe={onAddRecipe} customRecipes={customRecipes} isEdit={true} />} />
+          {/*  DELETE */}
+          <Route path="/my-recipe/:id" element={<MyRecipeDetails customRecipes={customRecipes} onDeleteRecipe={onDeleteRecipe} />} />
         </Routes>
       </main>
       <footer>© 2026 TasteBuds</footer>
