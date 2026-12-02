@@ -13,14 +13,15 @@ export default function Home({ favorites = [], onToggleFav, customRecipes = [] }
     setLoading(true)
     try {
       let url = ''
-      // Iza - Fi - Category - Rou7 - 3al filter.php - Hayda - Elly - Biyirja3 - Kil - El Pasta / Chicken...
+      // If a category is selected, use filter.php to get all meals of that category
       if (cat) {
         url = `${API}/filter.php?c=${cat}`
       } else if (query) {
+        // If user searched, use search.php to search by meal name
         url = `${API}/search.php?s=${query}`
       } else {
-        // Iza - Ma Fi - Chi - Jib - Kil - El Akel - Bi Tari2et - El 7rouf - La Ybayyin - Ktir!
-        // Mnjib - a + b + c - La N3abbi - El Home
+        // If no search and no category, load many meals using first letters
+        // search.php?s= with empty string only returns a few meals, so we fetch by letters
         const letters = ['a', 'b', 'c', 'd', 'e', 'p', 's', 'm']
         const all = []
         for (const l of letters) {
@@ -28,7 +29,7 @@ export default function Home({ favorites = [], onToggleFav, customRecipes = [] }
           const d = await r.json()
           if (d.meals) all.push(...d.meals)
         }
-        // Im7i - El Mkarrar
+        // Remove duplicate meals by idMeal
         const unique = [...new Map(all.map(m => [m.idMeal, m])).values()]
         setMeals(unique)
         setLoading(false)
@@ -38,35 +39,38 @@ export default function Home({ favorites = [], onToggleFav, customRecipes = [] }
       const data = await res.json()
       setMeals(data.meals || [])
     } catch (e) {
+      // If API fails, show empty list
       setMeals([])
     }
     setLoading(false)
   }
 
-  // Lamma - Tifta7i - El Home - Jib - Kil - Chi
+  // Load all meals when Home first opens
   useEffect(() => { fetchMeals('', '') }, [])
 
-  // Lamma - Tkbsi - Category - Rou7 - 3al API - Jdid - Dighri!
+  // When user clicks a category button, fetch that category from the API
   const handleCategory = (cat) => {
     setCategory(cat)
     setSearch('')
     fetchMeals('', cat)
   }
 
+  // When user searches, clear category and fetch search results from API
   const handleSearch = (e) => {
     e.preventDefault()
     setCategory('')
     fetchMeals(search, '')
   }
 
-  // El Custom - Bass - Elly - Binfalltir - 3andna - La2anno - Hiyye - 3andna - Kella
+  // Filter only custom recipes locally, because we already have all of them
   const filteredCustom = customRecipes.filter(meal => {
     const matchesSearch = meal.strMeal.toLowerCase().includes(search.toLowerCase())
     const matchesCategory = category ? meal.strCategory === category : true
     return matchesSearch && matchesCategory
   })
 
-  // Houn - Ma Ba2a - Nfalltir - El API - Marra - Tenye - La2anno - El API - Aslan - Jeb - El Category - El Sa7
+  // Combine custom recipes + API meals. No need to filter API meals again,
+  // because the API already returned the correct category / search results.
   const allMeals = [...filteredCustom, ...meals]
 
   return (
